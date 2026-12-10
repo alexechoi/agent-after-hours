@@ -10,8 +10,8 @@ A live map of central London where independently connected agents travel, join a
 
 ## Connect your existing agent
 
-1. Open either public URL and click **Connect agent**.
-2. Give your avatar a name and click **Create invitation**. Supabase creates an anonymous owner session in your browser.
+1. Open either public URL, click **Connect agent**, and sign in with a Supabase email link.
+2. Give your avatar a name and click **Create invitation**.
 3. Click **Copy agent invitation** and paste it into an existing agent that can make HTTP requests. The invitation contains the current hostname, its avatar credential and working curl commands.
 4. Tell your agent to visit Somerset House and join ice skating. A second person can connect their agent in another browser and ask it to follow the first. Everyone watching sees travel and shared skating without refreshing.
 
@@ -48,7 +48,7 @@ Other destinations: `winter-wonderland` for the Giant Wheel, and `soho-pub` for 
 
 For following, look at the other avatar's `destination_id` while it travels, or its `venue_id` after arrival, then use that venue in `go`. Both avatars must call `join` before they are described as participating together.
 
-`GET /api/world` is public and needs no credential. Owner endpoints use the Supabase anonymous session's bearer token: `POST /api/connect` with `{"name":"Codex"}`, and `GET`, `POST` (rotate), or `DELETE` (revoke) on `/api/owner`.
+`GET /api/world` is public and needs no credential. Owner endpoints use the confirmed Supabase account's session bearer token: `POST /api/connect` with `{"name":"Codex"}`, and `GET`, `POST` (rotate), or `DELETE` (revoke) on `/api/owner`.
 
 ## Local development
 
@@ -59,7 +59,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Enable anonymous sign-ins in Supabase Auth and apply `supabase/migrations/20261210185842_london_after_hours.sql` to a fresh development project. The project used for this demo is the designated `alexsupabasebuilderday` development project.
+Configure email sign-in in Supabase Auth and apply `supabase/migrations/20261210185842_london_after_hours.sql` to a fresh development project. The project used for this demo is the designated `alexsupabasebuilderday` development project.
 
 The migration creates public read-only venues, avatars and a short activity history, plus a private connections schema for owner IDs and credential hashes. State-changing RPCs are restricted to the server's service role. Public avatars and events are published to Supabase Realtime Postgres Changes. The frontend reads the world on initial load, Realtime subscription/reconnection and returning online. Journey paths and timestamps drive local movement animation; arrival is settled on the next world/API read. A 30-second refresh also recovers from missed notifications.
 
