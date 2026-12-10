@@ -11,5 +11,7 @@
 .tour-log li{display:flex;align-items:center;gap:8px;background:#ffffffeb;color:#09090b;border:1px solid #e4e4e7;border-radius:12px;padding:6px 10px;font-size:13px;box-shadow:0 6px 20px #0000001f;animation:feedIn .35s ease;backdrop-filter:blur(10px)}
 .tour-log li:nth-child(2){opacity:.8}.tour-log li:nth-child(3){opacity:.6}.tour-log li[data-kind=do] span:last-child{font-style:italic}
 .tour-log .mini-face{width:24px;height:24px;flex-shrink:0;border-radius:50%;font-size:14px;overflow:hidden}.tour-log .mini-face img{width:100%;height:100%}
-.tour-hud[data-inside=true]{top:auto;bottom:14px}.tour-hud[data-inside=true] .tour-log{width:min(420px,100%)}
+.tour-hud[data-inside=true]{top:76px;bottom:auto;left:auto;right:16px;transform:none;width:min(340px,calc(100vw - 24px));align-items:flex-end;flex-direction:column-reverse}.tour-hud[data-inside=true] .tour-log li{font-size:12px;padding:5px 9px}
+@media(max-width:759px){.tour-hud[data-inside=true]{top:auto;bottom:10px;right:12px}.tour-hud[data-inside=true] .tour-log{display:none}}
 @media(max-width:759px){.tour-hud{top:62px}.tour-dots{display:none}.tour-log li:nth-child(n+2){display:none}}
+.tour-pill button{white-space:nowrap}.tour-pill{flex-shrink:0}
