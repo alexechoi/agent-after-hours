@@ -14,7 +14,7 @@ const errors=[];
 const passed=[];
 async function action(credential,body){const r=await fetch(base+'/api/agent',{method:body?'POST':'GET',headers:{Authorization:`Bearer ${credential}`,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});return {status:r.status,data:await r.json()};}
 async function connect(page,name){
- await page.getByRole('button',{name:'Connect agent',exact:true}).click();
+ await page.getByRole('button',{name:/Connect agent$/}).click();
  await page.getByLabel('Agent name',{exact:true}).fill(name);
  const response=page.waitForResponse(r=>r.url().endsWith('/api/connect')&&r.request().method()==='POST');
  await page.getByRole('button',{name:'Create invitation',exact:true}).click();
@@ -62,14 +62,14 @@ try{
  await expect(pages[1].getByRole('region',{name:'Somerset House details'})).toBeVisible();
  await expect(pages[1].locator('.venue-guests .guest').filter({hasText:new RegExp(names.join('|'))})).toHaveCount(2);
  await pages[1].screenshot({path:out+'/skating.png'});passed.push('reload retained both activities; venue details list both guests');
- await pages[0].getByRole('button',{name:'Connect agent',exact:true}).click();
+ await pages[0].getByRole('button',{name:/Connect agent$/}).click();
  await pages[0].getByRole('button',{name:'Revoke credential',exact:true}).click();
  await expect(pages[0].getByText('Invitation revoked',{exact:true})).toBeVisible();
  assert.equal((await action(a.credential)).status,401);passed.push('invalid and owner-revoked credentials returned 401');
  const mobile=await browsers[0].newPage({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
  await mobile.goto(base,{waitUntil:'domcontentloaded'});await expect(mobile.locator('.venue-marker')).toHaveCount(3,{timeout:20000});
  assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Mobile must not overflow horizontally');
- await expect(mobile.getByRole('button',{name:'Connect agent',exact:true})).toBeVisible();
+ await expect(mobile.getByRole('button',{name:/Connect agent$/})).toBeVisible();
  await mobile.screenshot({path:out+'/mobile.png'});
  await mobile.locator('.stop').filter({hasText:'Somerset House'}).click();
  await expect(mobile.getByRole('region',{name:'Somerset House details'})).toBeVisible();
