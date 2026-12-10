@@ -6,13 +6,23 @@ const base=process.argv[2]||'http://localhost:3000';
 const url=process.env.SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 const clients=[0,1].map(()=>createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}}));
 const fixtures=[];
+const users=[];
 const admin=process.env.SUPABASE_SECRET_KEY?createClient(url,process.env.SUPABASE_SECRET_KEY,{auth:{persistSession:false,autoRefreshToken:false}}):null;
 async function call(path,token,body,method=body?'POST':'GET'){
  const r=await fetch(base+path,{method,headers:{...(token?{Authorization:`Bearer ${token}`}:{ }),'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});return {status:r.status,data:await r.json()};
 }
 try{
+ assert(admin,'SUPABASE_SECRET_KEY is required for test fixtures');
+ const {data:guest,error:guestError}=await clients[0].auth.signInAnonymously();
+ assert.ifError(guestError);
+ users.push(guest.user.id);
+ assert.equal((await call('/api/connect',guest.session.access_token,{name:'Guest QA'})).status,401);
  for(let i=0;i<2;i++){
-  const {data,error}=await clients[i].auth.signInAnonymously();assert.ifError(error);
+  const email=`lah-http-${crypto.randomUUID()}@example.com`;
+  const {data:link,error:linkError}=await admin.auth.admin.generateLink({type:'magiclink',email});
+  assert.ifError(linkError);
+  users.push(link.user.id);
+  const {data,error}=await clients[i].auth.verifyOtp({type:'magiclink',token_hash:link.properties.hashed_token});assert.ifError(error);
   const token=data.session.access_token;
   const c=await call('/api/connect',token,{name:i?'Claude QA':'Codex QA'});assert.equal(c.status,201,JSON.stringify(c.data));
   fixtures.push({owner:token,user_id:data.user.id,avatar_id:c.data.avatar.id,name:c.data.avatar.name,credential:c.data.credential});
@@ -30,8 +40,9 @@ try{
  const write=await clients[0].from('lah_avatars').update({name:'ILLEGAL'}).eq('id',fixtures[1].avatar_id);assert(write.error,'Public client must not write avatar state');
  const rpc=await clients[0].rpc('lah_action',{p_hash:'x',p_action:'look',p_venue:null});assert(rpc.error,'Public client must not execute privileged action RPC');
  const revoke=await call('/api/owner',fixtures[0].owner,null,'DELETE');assert.equal(revoke.status,200);const revoked=await call('/api/agent',fixtures[0].credential);assert.equal(revoked.status,401);
- console.log(JSON.stringify({base,passed:['two anonymous owners','two scoped credentials','travel and arrival','early join rejected','shared skating only after two joins','public world reload','actual Realtime Postgres Changes: '+events,'invalid credential 401','public writes denied','privileged RPC denied','revoked credential 401','no owner or hash in public data']},null,2));
+ console.log(JSON.stringify({base,passed:['two confirmed owners; anonymous connect rejected','two scoped credentials','travel and arrival','early join rejected','shared skating only after two joins','public world reload','actual Realtime Postgres Changes: '+events,'invalid credential 401','public writes denied','privileged RPC denied','revoked credential 401','no owner or hash in public data']},null,2));
 }finally{
  for(const c of clients){await c.removeAllChannels();await c.auth.signOut();}
- if(admin)for(const f of fixtures){await admin.from('lah_avatars').delete().eq('id',f.avatar_id);await admin.from('lah_events').delete().like('message',`%${f.name}%`);await admin.auth.admin.deleteUser(f.user_id);}
+ if(admin)for(const f of fixtures){await admin.from('lah_avatars').delete().eq('id',f.avatar_id);await admin.from('lah_events').delete().like('message',`%${f.name}%`);}
+ if(admin)for(const id of users)await admin.auth.admin.deleteUser(id);
 }

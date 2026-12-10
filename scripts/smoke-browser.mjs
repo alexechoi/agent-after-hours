@@ -10,10 +10,19 @@ await mkdir(out,{recursive:true});
 const admin=createClient(process.env.SUPABASE_URL,process.env.SUPABASE_SECRET_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
 const browsers=await Promise.all([chromium.launch(),chromium.launch()]);
 const fixtures=[];
+const users=[];
 const errors=[];
 const passed=[];
 async function action(credential,body){const r=await fetch(base+'/api/agent',{method:body?'POST':'GET',headers:{Authorization:`Bearer ${credential}`,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});return {status:r.status,data:await r.json()};}
 async function connect(page,name){
+ await page.getByRole('button',{name:/Connect agent$/}).click();
+ await expect(page.getByRole('heading',{name:'Sign in',exact:true})).toBeVisible();
+ await expect(page.getByLabel('Agent name',{exact:true})).toHaveCount(0);
+ const email=`lah-browser-${crypto.randomUUID()}@example.com`;
+ const {data,error}=await admin.auth.admin.generateLink({type:'magiclink',email,options:{redirectTo:base+'/'}});
+ assert.ifError(error);
+ users.push(data.user.id);
+ await page.goto(data.properties.action_link);
  await page.getByRole('button',{name:/Connect agent$/}).click();
  await page.getByLabel('Agent name',{exact:true}).fill(name);
  const response=page.waitForResponse(r=>r.url().endsWith('/api/connect')&&r.request().method()==='POST');
@@ -80,6 +89,7 @@ try{
  for(let i=0;i<browsers.length;i++){const page=browsers[i].contexts()[0]?.pages()[0];if(page){await page.screenshot({path:out+'/failure-'+i+'.png'}).catch(()=>{});console.error('Browser '+i+': '+(await page.locator('body').innerText()).slice(0,2000));}}
  console.error('Page errors:',errors);throw error;
 }finally{
- for(const f of fixtures){await admin.from('lah_avatars').delete().eq('id',f.avatar_id);await admin.from('lah_events').delete().like('message',`%${f.name}%`);await admin.auth.admin.deleteUser(f.user_id);}
+ for(const f of fixtures){await admin.from('lah_avatars').delete().eq('id',f.avatar_id);await admin.from('lah_events').delete().like('message',`%${f.name}%`);}
+ for(const id of users)await admin.auth.admin.deleteUser(id);
  await Promise.all(browsers.map(b=>b.close()));
 }
