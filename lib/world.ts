@@ -8,7 +8,16 @@ export const VENUES: Venue[] = [
  {id:'trafalgar-tree',name:'Trafalgar Square Tree',area:'TRAFALGAR SQUARE',activity:'Christmas carols',verb:'singing carols',icon:'🎄',coordinates:[-0.1278,51.5082]},
  {id:'christmas-at-kew',name:'Christmas at Kew',area:'KEW GARDENS',activity:'Light trail',verb:'walking the light trail',icon:'✨',coordinates:[-0.286,51.4785]},
 ];
-export type Avatar = {id:string;name:string;color:string;emoji:string;venue_id:string|null;destination_id:string|null;path:[number,number][];departed_at:string|null;arrives_at:string|null;activity:string|null;created_at:string};
+export type Avatar = {id:string;name:string;color:string;emoji:string;venue_id:string|null;destination_id:string|null;path:[number,number][];departed_at:string|null;arrives_at:string|null;activity:string|null;created_at:string;logo?:string|null};
+const resident=(id:string,name:string,color:string,logo:string,venue_id:string):Avatar=>{const v=VENUES.find(v=>v.id===venue_id)!;return {id:`resident-${id}`,name,color,emoji:'🤖',logo:`/logos/${logo}.svg`,venue_id,destination_id:null,path:[],departed_at:null,arrives_at:null,activity:v.activity,created_at:'2026-01-01T00:00:00Z'};};
+export const RESIDENTS:Avatar[]=[
+ resident('claude','Claude Code','#d97757','claude-code','soho-pub'),
+ resident('codex','Codex','#10a37f','openai','somerset-house'),
+ resident('grok','Grok Bot','#111111','grok','winter-wonderland'),
+ resident('gemini','Gemini','#4285f4','googlegemini','southbank-market'),
+ resident('cursor','Cursor','#14120b','cursor','leicester-market'),
+ resident('copilot','Copilot','#6e40c9','githubcopilot','soho-pub'),
+];
 export type Event = {id:number;message:string;venue_id:string|null;created_at:string};
 export type World = {venues:Venue[];agents:Avatar[];events:Event[];server_time:string};
 export function position(a:Avatar, now=Date.now()):[number,number] {
