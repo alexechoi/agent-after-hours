@@ -27,5 +27,11 @@ export default function LondonMap({agents,selected,onSelect,onReady}:{agents:Ava
  (map.getSource('journeys') as GeoJSONSource)?.setData({type:'FeatureCollection',features:agents.filter(a=>a.destination_id&&a.path.length>1).map(a=>({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:a.path}}))});
  },[agents,ready]);
  useEffect(()=>{document.querySelectorAll<HTMLElement>('.venue-marker').forEach(el=>el.dataset.selected=String(el.dataset.venue===selected));},[selected,ready]);
+ // Kew is west of the initial central London view.
+ useEffect(()=>{
+  if(!ready||selected!=='christmas-at-kew')return;
+  const venue=VENUES.find(venue=>venue.id===selected);
+  if(venue)mapRef.current?.easeTo({center:venue.coordinates,zoom:14,offset:[0,window.innerWidth<760?-145:0]});
+ },[ready,selected]);
  return <><div ref={container} className="map" aria-label="Live map of central London"/>{mapError&&<div className="map-error">{mapError}</div>}</>;
 }

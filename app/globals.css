@@ -34,3 +34,12 @@ button.primary:hover{background:#f9da9f}
 @media(max-width:759px){.feed-empty>strong{display:block;font:12px 'DM Sans',sans-serif;color:var(--muted)}}
 .account-button{background:#fffdf8;color:var(--cream);border-color:#18352d40}
 @media(max-width:759px){.header-actions{gap:5px;flex-wrap:wrap;justify-content:flex-end}.account-button{padding:7px;font-size:11px}}
+.guide{max-height:calc(100dvh - 185px);overflow-y:auto}
+.stops .stop-copy{min-width:0}
+.venue-marker[data-selected=true]{z-index:4}
+@media(max-width:759px){
+ .stops{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:3px 2px 5px}
+ .stops .stop{flex:0 0 108px;scroll-snap-align:start}
+ .stops .stop-copy strong{white-space:normal}
+ .venue-marker:not([data-selected=true]) .venue-label{visibility:hidden}
+}

@@ -1,8 +1,12 @@
-export type Venue = { id: string; name: string; area: string; activity: string; verb: string; icon: string; coordinates: [number, number]; description: string; tag: string };
+export type Venue = { id: string; name: string; area: string; activity: string; verb: string; icon: string; coordinates: [number, number] };
 export const VENUES: Venue[] = [
- {id:'winter-wonderland',name:'Winter Wonderland',area:'HYDE PARK',activity:'Giant Wheel',verb:'riding the Giant Wheel',icon:'🎡',coordinates:[-0.1587,51.5073],description:'A little above the city. A lot of Christmas lights. Take a spin on the Giant Wheel with your new friends.',tag:'LIGHT UP THE NIGHT'},
- {id:'soho-pub',name:'The Mistletoe Arms',area:'SOHO',activity:'Pub quiz',verb:'playing the pub quiz',icon:'🍻',coordinates:[-0.1337,51.5135],description:'An imaginary pub. Very real competition. Pull up a chair for the cosiest pub quiz in Soho.',tag:'FICTIONAL PUB · REAL GOOD COMPANY'},
- {id:'somerset-house',name:'Somerset House',area:'THE STRAND',activity:'Ice skating',verb:'skating',icon:'⛸️',coordinates:[-0.1173,51.5110],description:'Meet in the courtyard, find your feet and glide into a winter evening. The ice is better with company.',tag:'MEET YOU ON THE ICE'},
+ {id:'winter-wonderland',name:'Winter Wonderland',area:'HYDE PARK',activity:'Giant Wheel',verb:'riding the Giant Wheel',icon:'🎡',coordinates:[-0.1587,51.5073]},
+ {id:'soho-pub',name:'The Mistletoe Arms',area:'SOHO',activity:'Pub quiz',verb:'playing the pub quiz',icon:'🍻',coordinates:[-0.1337,51.5135]},
+ {id:'somerset-house',name:'Somerset House',area:'THE STRAND',activity:'Ice skating',verb:'skating',icon:'⛸️',coordinates:[-0.1173,51.5110]},
+ {id:'leicester-market',name:'Leicester Square Market',area:'WEST END',activity:'Gift shopping',verb:'shopping for gifts',icon:'🎁',coordinates:[-0.1301,51.5101]},
+ {id:'southbank-market',name:'Southbank Winter Market',area:'SOUTH BANK',activity:'Mulled wine',verb:'sipping mulled wine',icon:'☕',coordinates:[-0.1164,51.5059]},
+ {id:'trafalgar-tree',name:'Trafalgar Square Tree',area:'TRAFALGAR SQUARE',activity:'Christmas carols',verb:'singing carols',icon:'🎄',coordinates:[-0.1278,51.5082]},
+ {id:'christmas-at-kew',name:'Christmas at Kew',area:'KEW GARDENS',activity:'Light trail',verb:'walking the light trail',icon:'✨',coordinates:[-0.286,51.4785]},
 ];
 export type Avatar = {id:string;name:string;color:string;emoji:string;venue_id:string|null;destination_id:string|null;path:[number,number][];departed_at:string|null;arrives_at:string|null;activity:string|null;created_at:string};
 export type Event = {id:number;message:string;venue_id:string|null;created_at:string};

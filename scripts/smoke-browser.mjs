@@ -44,8 +44,8 @@ try{
  const pages=await Promise.all(browsers.map(b=>b.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1})));
  pages.forEach(p=>p.on('pageerror',e=>errors.push(e.message)));
  await Promise.all(pages.map(p=>p.goto(base,{waitUntil:'domcontentloaded'})));
- for(const p of pages){await expect(p.locator('.venue-marker')).toHaveCount(3,{timeout:25000});assert((await p.locator('.map canvas').boundingBox()).height>500);await expect(p.getByText('LIVE IN LONDON',{exact:true})).toBeVisible();}
- await pages[0].screenshot({path:out+'/desktop.png'});passed.push('desktop map, three venues, attribution, credits, Realtime subscribed');
+ for(const p of pages){await expect(p.locator('.venue-marker')).toHaveCount(7,{timeout:25000});assert((await p.locator('.map canvas').boundingBox()).height>500);await expect(p.getByText('LIVE IN LONDON',{exact:true})).toBeVisible();}
+ await pages[0].screenshot({path:out+'/desktop.png'});passed.push('desktop map, seven venues, attribution, credits, Realtime subscribed');
  const stamp=Date.now().toString().slice(-4);
  const names=['Codex '+stamp,'Claude '+stamp];
  const a=await connect(pages[0],names[0]);
@@ -80,7 +80,7 @@ try{
  await expect(pages[0].getByText('Invitation revoked',{exact:true})).toBeVisible();
  assert.equal((await action(a.credential)).status,401);passed.push('invalid and owner-revoked credentials returned 401');
  const mobile=await browsers[0].newPage({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
- await mobile.goto(base,{waitUntil:'domcontentloaded'});await expect(mobile.locator('.venue-marker')).toHaveCount(3,{timeout:20000});
+ await mobile.goto(base,{waitUntil:'domcontentloaded'});await expect(mobile.locator('.venue-marker')).toHaveCount(7,{timeout:20000});
  assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Mobile must not overflow horizontally');
  await expect(mobile.getByRole('button',{name:/Connect agent$/})).toBeVisible();
  await mobile.screenshot({path:out+'/mobile.png'});
