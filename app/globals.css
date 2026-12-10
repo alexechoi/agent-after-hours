@@ -130,3 +130,17 @@ button.primary:hover,.primary:hover{background:#27272a}
 .feed-event{animation:feedIn .35s ease}@keyframes feedIn{from{opacity:0;transform:translateY(6px)}}
 .venue-panel{animation:feedIn .3s ease}
 }
+.scene-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none}
+.scene-grade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 45%,#02050c99 100%),linear-gradient(180deg,#0a0e2022,transparent 30%,#02050c66 100%);mix-blend-mode:multiply}
+.scene-floor{position:absolute;left:0;right:0;bottom:0;height:24%;pointer-events:none;background:linear-gradient(180deg,transparent,#0b0a14e6 40%,#15101c)}
+.scene-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:50}.scene-snow i{position:absolute;top:-10px;background:#fff;border-radius:50%;opacity:.8;animation:snowfall linear infinite}@keyframes snowfall{to{transform:translate(30px,110vh)}}
+.scene-agent{scale:var(--s,1);transform-origin:50% 100%}
+.scene-head-dot{width:40px;height:40px;font-size:22px;border-width:2px;box-shadow:0 6px 16px #000a,0 0 0 1px #0004,inset 0 -6px 10px #0003}
+.scene-body{width:28px;height:30px;margin-top:-5px;border-width:2px;box-shadow:0 6px 12px #0008}
+.scene-shadow{position:absolute;bottom:-6px;width:70px;height:16px;border-radius:50%;background:radial-gradient(#000c,transparent 70%);z-index:-1}
+.scene-name{font-size:11px;background:#050912cc;backdrop-filter:blur(4px)}
+.scene-credit{font-size:11px;color:#8996a3;text-decoration:underline}.scene-foot>div{display:flex;flex-direction:column;gap:2px}
+.scene-frame{border-radius:10px;box-shadow:0 20px 60px #000a}
+.scene-bubble.alt{display:none}.scene-agent:hover .scene-bubble.alt{display:block}.scene-agent:hover{z-index:99!important}
+.scene-head{padding:10px 24px}.scene-title h2{font-size:28px}.scene-foot{padding:8px 24px}
+.scene-frame{width:min(100%,calc((100dvh - 118px)*16/9))}
