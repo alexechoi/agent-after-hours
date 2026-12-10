@@ -75,3 +75,43 @@ button.primary:hover{background:#f9da9f}
 .agent-face:has(img),.scene-head-dot:has(img){padding:0;overflow:hidden}
 .scene-stage{display:flex;align-items:center;justify-content:center;background:#050912}.scene-frame{position:relative;width:min(100%,calc((100dvh - 150px)*16/9));aspect-ratio:16/9;max-height:100%;overflow:hidden;border-radius:6px}
 .scene-art svg{object-fit:cover}
+
+/* shadcn-style minimal theme (zinc neutral) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+:root{--background:#fff;--foreground:#09090b;--card:#fff;--muted-bg:#f4f4f5;--muted:#71717a;--border:#e4e4e7;--primary:#18181b;--primary-fg:#fafafa;--radius:8px;--bg:#fff;--panel:#fff;--cream:#09090b;--amber:#18181b;--line:#e4e4e7}
+html,body{font-family:'Inter',system-ui,sans-serif;font-size:14px;background:var(--background);color:var(--foreground);-webkit-font-smoothing:antialiased}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #a1a1aa;outline-offset:2px}
+.map-shade{background:linear-gradient(180deg,#ffffffd9,transparent 14%,transparent 90%,#ffffffb3)}
+.header{padding:16px 20px}
+.brand{gap:8px}.brand-star{font-size:16px;color:var(--foreground);text-shadow:none}
+.brand>span:last-child{font-family:inherit;font-size:15px;font-weight:600;letter-spacing:-.01em}.brand i{font-style:normal;font-weight:400;color:var(--muted)}
+.header-actions{gap:8px}
+button.primary,.primary{background:var(--primary);color:var(--primary-fg);border:1px solid var(--primary);border-radius:var(--radius);padding:0 14px;height:36px;font-size:13px;font-weight:500;box-shadow:0 1px 2px #0000000d}
+button.primary:hover,.primary:hover{background:#27272a}
+.button-star{display:none}
+.secondary,.account-button{background:#fff;color:var(--foreground);border:1px solid var(--border);border-radius:var(--radius);padding:0 14px;height:36px;font-size:13px;font-weight:500;box-shadow:0 1px 2px #0000000d}
+.secondary:hover,.account-button:hover{background:var(--muted-bg)}
+.live-badge{color:var(--muted);font-size:11px;font-weight:500;letter-spacing:.04em;border:1px solid var(--border);border-radius:999px;padding:6px 10px;background:#fff}
+.live-badge>span{background:#22c55e}
+.stop,.activity-feed,.venue-panel,.modal{background:#fff;border:1px solid var(--border);border-radius:calc(var(--radius) + 2px);box-shadow:0 1px 3px #0000001a}
+.stop:hover,.stop.selected{background:var(--muted-bg);border-color:#d4d4d8}
+.stop.selected{border-color:var(--primary)}
+.stop-icon,.invited{background:var(--muted-bg);border-radius:6px}
+.stop-copy strong{font-weight:500;font-size:13px}.stop-copy>span:last-child{color:var(--muted);font-size:12px}
+.venue-panel h2,.modal h2,.scene-title h2{font-family:inherit;font-weight:600;letter-spacing:-.02em}
+.venue-panel>p,.modal p,.modal label,.modal summary,.manage button,.close,.feed-event time,.built-with,.built-with a,.muted{color:var(--muted)}
+.modal input,.modal textarea{background:#fff;color:var(--foreground);border:1px solid var(--border);border-radius:6px;height:36px;padding:0 12px;box-shadow:0 1px 2px #0000000d}
+.modal textarea{height:auto;padding:8px 12px}
+.modal input:focus-visible{outline:2px solid #a1a1aa;outline-offset:0}
+.modal-backdrop{background:#0000006b;backdrop-filter:blur(2px)}
+.feed-heading{font-weight:500;font-size:13px}.feed-event p{font-size:13px}
+.amber-dot{background:#22c55e}.event-spark{color:var(--muted)}
+.venue-label,.agent-name{background:#fff;color:var(--foreground);border:1px solid var(--border);border-radius:6px;font-weight:500;box-shadow:0 1px 2px #0000000d}
+.venue-orb{background:#fff;border-color:var(--foreground);box-shadow:0 0 0 6px #09090b14}
+.agent-face{box-shadow:0 0 0 2px #fff,0 2px 6px #0003}
+.agent-marker[data-active=true] .agent-face{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--foreground)}
+.map-loading,.map-error{background:#fff;color:var(--muted);border:1px solid var(--border);border-radius:var(--radius)}
+.error,.manage .danger{color:#dc2626!important}
+.scene-title h2,.scene-tagline{font-family:inherit}.scene-tagline{font-style:normal;font-size:14px;color:#a1a1aa}
+.scene-back{border-radius:var(--radius)}
+.maplibregl-ctrl-group{border-radius:var(--radius)!important;box-shadow:0 1px 3px #0000001a!important}
