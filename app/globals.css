@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Instrument+Serif:ital@0;1&display=swap');
-@layer theme,legacy,utilities;
+@layer theme,maplibre,legacy,utilities;
+@import "maplibre-gl/dist/maplibre-gl.css" layer(maplibre);
 @import "tailwindcss/theme" layer(theme);
 @import "tailwindcss/utilities" layer(utilities);
 @theme inline{--color-background:#fff;--color-foreground:#09090b;--color-card:#fff;--color-card-foreground:#09090b;--color-primary:#18181b;--color-primary-foreground:#fafafa;--color-muted:#f4f4f5;--color-muted-foreground:#71717a;--color-border:#e4e4e7;--color-ring:#a1a1aa;--color-destructive:#dc2626;--font-sans:'Inter',system-ui,sans-serif}
