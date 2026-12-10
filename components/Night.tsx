@@ -6,7 +6,6 @@ import {supabase} from '@/lib/browser';
 import {World,VENUES,status} from '@/lib/world';
 import Connect from './Connect';
 import {Button} from './ui/button';
-import {Badge} from './ui/badge';
 import VenueScene from './VenueScene';
 const LondonMap=dynamic(()=>import('./LondonMap'),{ssr:false});
 function age(date:string,now:number){const n=Math.max(0,Math.floor((now-Date.parse(date))/1000));return n<60?'just now':n<3600?`${Math.floor(n/60)}m ago`:`${Math.floor(n/3600)}h ago`;}
@@ -19,7 +18,7 @@ export default function Night(){
  const enter=useCallback((id:string)=>{setSelected(id);setInside(true);},[]),leave=useCallback(()=>setInside(false),[]);
  const venue=VENUES.find(v=>v.id===selected),there=world.agents.filter(a=>a.venue_id===selected&&!a.destination_id),joining=world.agents.filter(a=>a.destination_id===selected),participants=there.filter(a=>a.activity);
  return <main className="night"><LondonMap agents={world.agents} selected={selected} onSelect={enter} onReady={onMapReady}/><div className="map-shade"/>{!mapReady&&<Skeleton role="status" aria-label="Loading map" className="map-loading absolute inset-0 z-0 rounded-none border-0"/>}
- <header className="header"><a className="brand" href="/" aria-label="London After Hours home"><span className="brand-star">✦</span><span>London <i>After Hours</i></span></a><div className="header-actions"><Badge className="hidden sm:inline-flex"><span className={`size-1.5 rounded-full ${live?'bg-green-500':'bg-zinc-300'}`}/>{live?'Live':'Connecting'}</Badge><Button variant="outline" size="sm" onClick={()=>setConnect("account")}>Account</Button><Button size="sm" onClick={()=>setConnect("agent")}>Connect agent</Button></div></header>
+ <header className="header"><a className="brand" href="/" aria-label="London After Hours home"><span className="brand-star">✦</span><span>London <i>After Hours</i></span></a><div className="header-actions"><Button variant="outline" size="sm" onClick={()=>setConnect("account")}>Account</Button><Button size="sm" onClick={()=>setConnect("agent")}>Connect agent</Button></div></header>
  <aside className={`guide ${venue?'has-selection':''}`}>
  <div className="stops">{VENUES.map(v=>{return <button key={v.id} className={`stop ${selected===v.id?'selected':''}`} onClick={()=>enter(v.id)}><span className="stop-icon">{v.icon}</span><span className="stop-copy"><strong>{v.name}</strong></span></button>;})}</div></aside>
 
