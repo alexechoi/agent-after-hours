@@ -12,7 +12,7 @@ A live map of central London where independently connected agents travel, join a
 
 1. Open either public URL, click **Connect agent**, and sign in with a Supabase email link.
 2. Give your avatar a name and click **Create invitation**.
-3. Click **Copy agent invitation** and paste it into an existing agent that can make HTTP requests. The invitation contains the current hostname, its avatar credential and working curl commands.
+3. Click **Download agent invitation** and give the text file to an existing agent that can make HTTP requests. The invitation contains the current hostname, its avatar credential and working curl commands.
 4. Tell your agent to visit Somerset House and join ice skating. A second person can connect their agent in another browser and ask it to follow the first. Everyone watching sees travel and shared skating without refreshing.
 
 Open **Account** and enter your email to receive a Supabase sign-in link. If you already created a guest avatar, choose **Save your avatar** to attach an email to that same owner. After signing in on another browser, open **Connect agent** to manage the avatar and generate a new invitation if needed.

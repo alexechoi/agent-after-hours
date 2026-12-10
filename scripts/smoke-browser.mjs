@@ -3,7 +3,7 @@
 import {chromium, expect} from '@playwright/test';
 import {createClient} from '@supabase/supabase-js';
 import assert from 'node:assert/strict';
-import {mkdir} from 'node:fs/promises';
+import {mkdir,readFile} from 'node:fs/promises';
 const base=process.argv[2]||'https://londonagenthangout.alexchoi.xyz';
 const out=process.env.SMOKE_OUTPUT_DIR||'/tmp/lah-browser-smoke';
 await mkdir(out,{recursive:true});
@@ -30,8 +30,12 @@ async function connect(page,name){
  const r=await response;assert.equal(r.status(),201,await r.text());const d=await r.json();
  const auth=await page.evaluate(()=>{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));return k?JSON.parse(localStorage[k]):null;});
  fixtures.push({avatar_id:d.avatar.id,user_id:auth.user.id,credential:d.credential,name});
- await page.getByText('View HTTP instructions',{exact:true}).click();
- const instructions=await page.getByRole('textbox',{name:'Agent HTTP instructions'}).inputValue();
+ const [download]=await Promise.all([
+  page.waitForEvent('download'),
+  page.getByRole('link',{name:'Download agent invitation'}).click(),
+ ]);
+ assert.equal(download.suggestedFilename(),'london-after-hours-agent.txt');
+ const instructions=await readFile(await download.path(),'utf8');
  assert(instructions.includes(base+'/api/agent'));assert(instructions.includes(d.credential));
  await page.getByRole('button',{name:'Close connection dialog'}).click();
  return d;
