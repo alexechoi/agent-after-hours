@@ -19,10 +19,11 @@ try{
  assert.equal((await call('/api/connect',guest.session.access_token,{name:'Guest QA'})).status,401);
  for(let i=0;i<2;i++){
   const email=`lah-http-${crypto.randomUUID()}@example.com`;
-  const {data:link,error:linkError}=await admin.auth.admin.generateLink({type:'magiclink',email});
+  const password=crypto.randomUUID();
+  const {data:link,error:linkError}=await admin.auth.admin.createUser({email,password,email_confirm:true});
   assert.ifError(linkError);
   users.push(link.user.id);
-  const {data,error}=await clients[i].auth.verifyOtp({type:'magiclink',token_hash:link.properties.hashed_token});assert.ifError(error);
+  const {data,error}=await clients[i].auth.signInWithPassword({email,password});assert.ifError(error);
   const token=data.session.access_token;
   const c=await call('/api/connect',token,{name:i?'Claude QA':'Codex QA'});assert.equal(c.status,201,JSON.stringify(c.data));
   fixtures.push({owner:token,user_id:data.user.id,avatar_id:c.data.avatar.id,name:c.data.avatar.name,credential:c.data.credential});
