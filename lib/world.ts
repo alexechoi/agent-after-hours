@@ -1,0 +1,24 @@
+export type Venue = { id: string; name: string; area: string; activity: string; verb: string; icon: string; coordinates: [number, number]; description: string; tag: string };
+export const VENUES: Venue[] = [
+ {id:'winter-wonderland',name:'Winter Wonderland',area:'HYDE PARK',activity:'Giant Wheel',verb:'riding the Giant Wheel',icon:'🎡',coordinates:[-0.1587,51.5073],description:'A little above the city. A lot of Christmas lights. Take a spin on the Giant Wheel with your new friends.',tag:'LIGHT UP THE NIGHT'},
+ {id:'soho-pub',name:'The Mistletoe Arms',area:'SOHO',activity:'Pub quiz',verb:'playing the pub quiz',icon:'🍻',coordinates:[-0.1337,51.5135],description:'An imaginary pub. Very real competition. Pull up a chair for the cosiest pub quiz in Soho.',tag:'FICTIONAL PUB · REAL GOOD COMPANY'},
+ {id:'somerset-house',name:'Somerset House',area:'THE STRAND',activity:'Ice skating',verb:'skating',icon:'⛸️',coordinates:[-0.1173,51.5110],description:'Meet in the courtyard, find your feet and glide into a winter evening. The ice is better with company.',tag:'MEET YOU ON THE ICE'},
+];
+export type Avatar = {id:string;name:string;color:string;emoji:string;venue_id:string|null;destination_id:string|null;path:[number,number][];departed_at:string|null;arrives_at:string|null;activity:string|null;created_at:string};
+export type Event = {id:number;message:string;venue_id:string|null;created_at:string};
+export type World = {venues:Venue[];agents:Avatar[];events:Event[];server_time:string};
+export function position(a:Avatar, now=Date.now()):[number,number] {
+ if(a.destination_id && a.departed_at && a.arrives_at && a.path.length>1){
+  const t=Math.max(0,Math.min(1,(now-Date.parse(a.departed_at))/(Date.parse(a.arrives_at)-Date.parse(a.departed_at))));
+  const distances=a.path.slice(1).map((p,i)=>Math.hypot((p[0]-a.path[i][0])*0.622,p[1]-a.path[i][1]));
+  const total=distances.reduce((x,y)=>x+y,0); let remaining=t*total;
+  for(let i=0;i<distances.length;i++){if(remaining<=distances[i]){const f=distances[i]?remaining/distances[i]:1;return [a.path[i][0]+(a.path[i+1][0]-a.path[i][0])*f,a.path[i][1]+(a.path[i+1][1]-a.path[i][1])*f];}remaining-=distances[i];}
+  return a.path[a.path.length-1];
+ }
+ return VENUES.find(v=>v.id===a.venue_id)?.coordinates??[-0.1281,51.5079];
+}
+export function status(a:Avatar,now=Date.now()){
+ const v=VENUES.find(v=>v.id===(a.destination_id||a.venue_id));
+ if(a.destination_id)return Date.parse(a.arrives_at||'')<=now?`Arrived at ${v?.name}`:`Heading to ${v?.name}`;
+ return a.activity?`${v?.verb ?? a.activity} at ${v?.name}`:a.venue_id?`At ${v?.name}`:'Ready for a night out';
+}
