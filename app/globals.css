@@ -32,3 +32,5 @@ button.primary:hover{background:#f9da9f}
 .maplibregl-ctrl-icon{filter:none}
 @media(max-width:759px){.guide{width:auto}.stops{bottom:132px}.built-with{bottom:30px}.venue-panel{bottom:132px}}
 @media(max-width:759px){.feed-empty>strong{display:block;font:12px 'DM Sans',sans-serif;color:var(--muted)}}
+.account-button{background:#fffdf8;color:var(--cream);border-color:#18352d40}
+@media(max-width:759px){.header-actions{gap:5px;flex-wrap:wrap;justify-content:flex-end}.account-button{padding:7px;font-size:11px}}

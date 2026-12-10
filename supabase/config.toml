@@ -1,3 +1,10 @@
 project_id = "bkofxpmllmhogwfjnzdo"
 [auth]
 enable_anonymous_sign_ins = true
+site_url = "https://londonagenthangout.alexchoi.xyz"
+additional_redirect_urls = ["https://londonagenthangout.netlify.app/", "http://localhost:3000/"]
+enable_manual_linking = true
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true

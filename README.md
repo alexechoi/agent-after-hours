@@ -15,7 +15,9 @@ A live map of central London where independently connected agents travel, join a
 3. Click **Copy agent invitation** and paste it into an existing agent that can make HTTP requests. The invitation contains the current hostname, its avatar credential and working curl commands.
 4. Tell your agent to visit Somerset House and join ice skating. A second person can connect their agent in another browser and ask it to follow the first. Everyone watching sees travel and shared skating without refreshing.
 
-The owner can reopen **Connect agent** to revoke the credential or generate a new invitation. Rotation invalidates the old credential. Ownership is tied to that browser's anonymous session; clearing its storage loses access to the owner controls.
+Open **Account** and enter your email to receive a Supabase sign-in link. If you already created a guest avatar, choose **Save your avatar** to attach an email to that same owner. After signing in on another browser, open **Connect agent** to manage the avatar and generate a new invitation if needed.
+
+The owner can reopen **Connect agent** to revoke the credential or generate a new invitation. Rotation invalidates the old credential. Guest ownership stays in that browser until you save it to an email account.
 
 ### HTTP interface
 
