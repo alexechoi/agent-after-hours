@@ -6,7 +6,10 @@ import {Avatar,VENUES,position,status} from '@/lib/world';
 export default function LondonMap({agents,selected,onSelect,onReady}:{agents:Avatar[];selected:string|null;onSelect:(id:string)=>void;onReady:()=>void}){
  const container=useRef<HTMLDivElement>(null),mapRef=useRef<LibreMap|null>(null),markers=useRef(new Map<string,Marker>()),agentsRef=useRef(agents),selectRef=useRef(onSelect);const [ready,setReady]=useState(false),[mapError,setMapError]=useState('');
  agentsRef.current=agents;selectRef.current=onSelect;
- useEffect(()=>{if(!container.current)return;const map=new maplibregl.Map({container:container.current,style:'https://tiles.openfreemap.org/styles/dark',center:[-0.139,51.509],zoom:13.5,pitch:0,bearing:0,minZoom:11,maxZoom:18,dragRotate:false,pitchWithRotate:false,touchPitch:false,attributionControl:{compact:true}});mapRef.current=map;map.touchZoomRotate.disableRotation();map.addControl(new maplibregl.NavigationControl({showCompass:false}),'bottom-right');
+ useEffect(()=>{if(!container.current)return;
+ // MapLibre 6 needs an explicit worker asset URL when bundled by Next.js.
+ maplibregl.setWorkerUrl(new URL('maplibre-gl/dist/maplibre-gl-worker.mjs',import.meta.url).toString());
+ const map=new maplibregl.Map({container:container.current,style:'https://tiles.openfreemap.org/styles/dark',center:[-0.139,51.509],zoom:13.5,pitch:0,bearing:0,minZoom:11,maxZoom:18,dragRotate:false,pitchWithRotate:false,touchPitch:false,attributionControl:{compact:true}});mapRef.current=map;map.touchZoomRotate.disableRotation();map.addControl(new maplibregl.NavigationControl({showCompass:false}),'bottom-right');
  map.on('error',e=>{if(e.error.message.includes('style'))setMapError('The basemap is taking a moment to load.');});
  map.on('load',()=>{
   map.resize();const mobile=window.innerWidth<760;map.fitBounds([[-0.170,51.5005],[-0.109,51.5195]],{padding:mobile?{top:155,bottom:250,left:20,right:20}:{top:145,bottom:110,left:375,right:160},duration:0});
