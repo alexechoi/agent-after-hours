@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
-import {supabase} from '@/lib/browser';
+import {googleSignInEnabled,supabase} from '@/lib/browser';
 import {Avatar} from '@/lib/world';
 export default function Connect({initialAccount,onClose,onConnected}:{initialAccount:boolean;onClose:()=>void;onConnected:()=>void}){
  const [name,setName]=useState(''),[avatar,setAvatar]=useState<Avatar|null>(null),[credential,setCredential]=useState(''),[revoked,setRevoked]=useState(false),[loading,setLoading]=useState(true),[error,setError]=useState('');const closeRef=useRef<HTMLButtonElement>(null);
@@ -10,6 +10,31 @@ export default function Connect({initialAccount,onClose,onConnected}:{initialAcc
  const [notice,setNotice]=useState('');
  const [sending,setSending]=useState(false);
  const [guest,setGuest]=useState(false);
+
+ const [googleEnabled,setGoogleEnabled]=useState(false);
+
+ useEffect(()=>{
+  let mounted=true;
+  googleSignInEnabled().then(enabled=>{if(mounted)setGoogleEnabled(enabled);}).catch(()=>{});
+  return()=>{mounted=false;};
+ },[]);
+
+ async function continueWithGoogle(){
+  setError('');
+  setSending(true);
+  try{
+   const auth=supabase().auth;
+   const {data:{session}}=await auth.getSession();
+   const options={redirectTo:window.location.origin+'/'};
+   const {error}=session?.user.is_anonymous
+    ?await auth.linkIdentity({provider:'google',options})
+    :await auth.signInWithOAuth({provider:'google',options});
+   if(error)throw error;
+  }catch(error){
+   setError(error instanceof Error?error.message:'Could not continue with Google.');
+   setSending(false);
+  }
+ }
 
  async function sendLink(event:React.FormEvent<HTMLFormElement>){
   event.preventDefault();
@@ -46,6 +71,7 @@ export default function Connect({initialAccount,onClose,onConnected}:{initialAcc
   <><p>{signedInEmail}</p><button className="secondary wide" onClick={signOut}>Sign out</button></>
  ) : (
   <form onSubmit={sendLink}>
+   {googleEnabled&&<button className="secondary wide google-sign-in" type="button" disabled={loading||sending} onClick={continueWithGoogle}>Continue with Google</button>}
    <label htmlFor="account-email">Email</label>
    <input id="account-email" type="email" autoComplete="email" required value={email} onChange={event=>setEmail(event.target.value)}/>
    <button className="primary wide" disabled={loading||sending}>Email me a sign-in link</button>

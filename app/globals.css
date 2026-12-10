@@ -43,3 +43,4 @@ button.primary:hover{background:#f9da9f}
  .stops .stop-copy strong{white-space:normal}
  .venue-marker:not([data-selected=true]) .venue-label{visibility:hidden}
 }
+.google-sign-in{margin-bottom:16px}

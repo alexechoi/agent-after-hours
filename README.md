@@ -89,3 +89,9 @@ node --env-file=.env.local scripts/smoke-browser.mjs https://agentafterhours.ale
 ```
 
 The HTTP check exercises separate confirmed owners and anonymous rejection, scoped credentials, travel/arrival, explicit shared activity, actual Realtime notifications, public data policies and revocation. The browser check uses two independent Chromium browsers against production, creates invitations through the UI, follows one avatar with another through HTTP, checks live movement and shared skating, reloads the second viewer, checks revocation and captures desktop/mobile screenshots in `/tmp/lah-browser-smoke`. These checks create temporary test avatars and events in the designated development project.
+
+### Enable Google sign-in
+
+Create a **Web application** OAuth client in Google Auth Platform. Set the application origin to `https://agentafterhours.alexchoi.xyz` and the authorized redirect URI to `https://bkofxpmllmhogwfjnzdo.supabase.co/auth/v1/callback`. Enable Google in the Supabase Auth providers dashboard and enter the client's ID and secret there. The app detects the enabled provider and shows **Continue with Google** without a redeploy. For public sign-ins, publish the Google OAuth app or add the intended users to its test list.
+
+See [Supabase's Google sign-in setup](https://supabase.com/docs/guides/auth/social-sign-in/auth-google).
