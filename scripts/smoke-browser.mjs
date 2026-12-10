@@ -4,7 +4,7 @@ import {chromium, expect} from '@playwright/test';
 import {createClient} from '@supabase/supabase-js';
 import assert from 'node:assert/strict';
 import {mkdir,readFile} from 'node:fs/promises';
-const base=process.argv[2]||'https://londonagenthangout.alexchoi.xyz';
+const base=process.argv[2]||'https://agentafterhours.alexchoi.xyz';
 const out=process.env.SMOKE_OUTPUT_DIR||'/tmp/lah-browser-smoke';
 await mkdir(out,{recursive:true});
 const admin=createClient(process.env.SUPABASE_URL,process.env.SUPABASE_SECRET_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
