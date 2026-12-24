@@ -1,0 +1,302 @@
+@media (max-width: 759px) {
+  .night {
+    display: grid;
+    grid-template:
+      "header" auto
+      "map" minmax(240px, 1fr)
+      "stops" auto
+      "activity" auto
+      "credits" auto / minmax(0, 1fr);
+    min-height: 100dvh;
+    height: auto;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+      env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  .header {
+    grid-area: header;
+    position: static;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 10px 12px;
+  }
+
+  .brand {
+    min-height: 44px;
+  }
+
+  .header-actions {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .header-actions button,
+  .venue-panel button,
+  .dlg button,
+  .dlg a[download],
+  .scene-back,
+  button.scene-invite {
+    min-height: 44px;
+  }
+
+  .map-stage {
+    --map-control-size: 44px;
+    grid-area: map;
+    position: relative;
+    inset: auto;
+    overflow: hidden;
+  }
+
+  .map-shade {
+    display: none;
+  }
+
+  .map-loading {
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .map-error {
+    inset: auto 12px 24px;
+  }
+
+  .venue-orb {
+    width: 44px;
+    height: 44px;
+    font-size: 22px;
+  }
+
+  .venue-marker {
+    gap: 4px;
+  }
+
+  .venue-marker:not([data-selected=true]) .venue-label {
+    visibility: hidden;
+  }
+
+  .venue-label {
+    font-size: 11px;
+    padding: 3px 6px;
+  }
+
+  .agent-face {
+    width: 29px;
+    height: 29px;
+    font-size: 22px;
+  }
+
+  .guide {
+    grid-area: stops;
+    position: static;
+    max-height: none;
+    overflow: visible;
+    min-width: 0;
+  }
+
+  .stops {
+    flex-direction: row;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 12px;
+    padding: 10px 12px;
+  }
+
+  .stops .stop {
+    flex: 0 0 max-content;
+    max-width: 200px;
+    min-height: 44px;
+    scroll-snap-align: start;
+  }
+
+  .stop:hover {
+    transform: none;
+  }
+
+  .venue-panel {
+    grid-area: map;
+    position: relative;
+    inset: auto;
+    align-self: end;
+    width: auto;
+    max-height: min(216px, 100%);
+    margin: 0 12px 12px;
+    padding: 12px 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .venue-panel h2 {
+    font-size: 20px;
+    padding-right: 42px;
+  }
+
+  .venue-panel .close {
+    top: 4px;
+    right: 4px;
+    min-width: 44px;
+  }
+
+  .venue-large-icon {
+    display: none;
+  }
+
+  .activity-status {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+
+  .activity-feed {
+    grid-area: activity;
+    position: static;
+    width: auto;
+    margin-inline: 12px;
+  }
+
+  .activity-feed:not(.expanded) .feed-content {
+    display: none;
+  }
+
+  .activity-feed .feed-content {
+    max-height: min(24dvh, 220px);
+    overflow-wrap: anywhere;
+  }
+
+  .feed-heading {
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+
+  .activity-feed:not(.expanded) .feed-heading {
+    border-bottom: 0;
+  }
+
+  .mobile-chevron {
+    display: inline-block;
+    margin-left: 7px;
+    font-size: 14px;
+  }
+
+  .activity-feed.expanded .mobile-chevron {
+    transform: rotate(180deg);
+  }
+
+  .built-with {
+    grid-area: credits;
+    position: static;
+    flex-wrap: wrap;
+    margin-inline: 12px;
+  }
+
+  .built-with a {
+    min-height: 44px;
+  }
+
+  .dlg {
+    max-width: min(28rem, calc(100% - 24px));
+    padding: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .dlg input {
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .dlg > button[aria-label="Close"] {
+    top: 4px;
+    right: 4px;
+    min-width: 44px;
+    font-size: 20px;
+  }
+
+  .dlg h2 {
+    padding-right: 32px;
+  }
+
+  .scene-overlay {
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+      env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  .scene-head {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .scene-title {
+    order: -1;
+    width: 100%;
+    text-align: left;
+  }
+
+  .scene-title h2 {
+    font-size: 22px;
+  }
+
+  .scene-back,
+  button.scene-invite {
+    font-size: 13px;
+    padding-inline: 12px;
+  }
+
+  .scene-foot {
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    padding: 10px 12px;
+  }
+
+  .scene-empty {
+    width: min(250px, calc(100% - 24px));
+    padding: 12px;
+  }
+
+  .night:has(.tour-hud[data-inside=true]) .scene-foot {
+    padding-bottom: 72px;
+  }
+
+  .tour-hud[data-inside=false] {
+    grid-area: map;
+    position: relative;
+    inset: auto;
+    align-self: start;
+    transform: none;
+    width: auto;
+    margin: 8px 58px 0 8px;
+  }
+
+  .tour-hud[data-inside=true] {
+    inset: auto max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom))
+      max(8px, env(safe-area-inset-left));
+    width: auto;
+    align-items: center;
+  }
+
+  .tour-pill {
+    max-width: 100%;
+    gap: 4px;
+    padding: 4px 4px 4px 9px;
+  }
+
+  .tour-live {
+    flex: 0 0 8px;
+  }
+
+  .tour-where {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 12px;
+  }
+
+  .tour-pill button {
+    min-height: 44px;
+    padding-inline: 9px;
+  }
+
+  .tour-dots,
+  .tour-hud[data-inside=true] .tour-log,
+  .tour-log li:nth-child(n+2) {
+    display: none;
+  }
+}
