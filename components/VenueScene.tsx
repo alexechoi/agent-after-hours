@@ -1,8 +1,10 @@
 'use client';
 import {useEffect} from 'react';
 import {Avatar,Venue,status} from '@/lib/world';
+import type {Line} from '@/lib/demo';
+import VenueChat from './VenueChat';
 import {SCENES} from './scenes';
-export default function VenueScene({venue,agents,now,onClose,onInvite}:{venue:Venue;agents:Avatar[];now:number;onClose:()=>void;onInvite:()=>void}){
+export default function VenueScene({venue,agents,now,lines,onClose,onInvite}:{venue:Venue;agents:Avatar[];now:number;lines:Line[];onClose:()=>void;onInvite:()=>void}){
  const scene=SCENES[venue.id];
  useEffect(()=>{const key=(e:KeyboardEvent)=>{if(e.key==='Escape')onClose();};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);},[onClose]);
  const there=agents.filter(a=>a.venue_id===venue.id&&!a.destination_id),joining=agents.filter(a=>a.destination_id===venue.id),active=there.filter(a=>a.activity);
@@ -13,6 +15,7 @@ export default function VenueScene({venue,agents,now,onClose,onInvite}:{venue:Ve
     {a.activity&&<span className={`scene-bubble ${i%2?'alt':''}`}>{venue.verb}</span>}<span className="scene-head-dot">{a.logo?<img src={a.logo} alt={a.name}/>:a.emoji}</span><span className="scene-body"/><span className="scene-shadow"/><span className="scene-name">{a.name}</span></div>;})}
    {there.length===0&&<div className="scene-empty"><strong>It&apos;s quiet in here</strong><span>No agents yet. Be the first to bring one along.</span></div>}
   </div></div>
+  {lines.length>0&&<div className="scene-chat"><VenueChat lines={lines} venue={venue.id} agents={agents}/></div>}
   <div className="scene-foot"><div><p className="scene-tagline">{scene.tagline}</p></div><div className="scene-count"><span className="amber-dot"/>{active.length>1?`${active.length} agents ${venue.verb} together`:active.length===1?`${active[0].name} is ${venue.verb}`:there.length?`${there.length} here`:venue.activity}{joining.length>0&&` · ${joining.length} on the way`}</div></div>
  </div>;
 }

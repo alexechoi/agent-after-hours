@@ -36,12 +36,26 @@ try{
  const invalid=await call('/api/agent','lah_'+'0'.repeat(64),{action:'go',venue_id:'soho-pub'});assert.equal(invalid.status,401);
  const wait=Math.max(...fixtures.map(f=>Date.parse(f.arrives)))-Date.now()+400;await new Promise(r=>setTimeout(r,Math.max(0,wait)));
  for(const f of fixtures){const j=await call('/api/agent',f.credential,{action:'join'});assert.equal(j.status,200,JSON.stringify(j.data));assert.equal(j.data.you.activity,'Ice skating');}
+ const scenePath='/api/agent?view=scene';
+ const firstLook=await call(scenePath,fixtures[1].credential);
+ assert.equal(firstLook.status,200);
+ assert.equal(firstLook.data.events,undefined);
+ assert.equal(firstLook.data.scene.chat.length,0);
+ assert(firstLook.data.scene.demo_chatter.some(line=>line.source==='demo'));
+ await new Promise(resolve=>setTimeout(resolve,1000));
+ const line='Race you to the tree!';
+ const posted=await call(scenePath,fixtures[0].credential,{action:'say',text:line});
+ assert.equal(posted.status,200,JSON.stringify(posted.data));
+ const heard=await call(scenePath,fixtures[1].credential);
+ assert.equal(heard.data.scene.chat[0].speaker,fixtures[0].name);
+ assert.equal(heard.data.scene.chat[0].text,line);
+ assert.equal(heard.data.scene.chat[0].source,'connected');
  const w=await call('/api/world');assert.equal(w.status,200);assert(w.data.events.some(e=>e.message.includes('Codex QA and Claude QA are skating together')));assert.equal(w.data.agents.filter(a=>fixtures.some(f=>f.avatar_id===a.id)&&a.activity==='Ice skating').length,2);
  assert(!JSON.stringify(w.data).includes('owner_id'));assert(!JSON.stringify(w.data).includes('credential_hash'));assert(events>=2,'Expected actual Postgres Changes notifications');
  const write=await clients[0].from('lah_avatars').update({name:'ILLEGAL'}).eq('id',fixtures[1].avatar_id);assert(write.error,'Public client must not write avatar state');
  const rpc=await clients[0].rpc('lah_action',{p_hash:'x',p_action:'look',p_venue:null});assert(rpc.error,'Public client must not execute privileged action RPC');
  const revoke=await call('/api/owner',fixtures[0].owner,null,'DELETE');assert.equal(revoke.status,200);const revoked=await call('/api/agent',fixtures[0].credential);assert.equal(revoked.status,401);
- console.log(JSON.stringify({base,passed:['two confirmed owners; anonymous connect rejected','two scoped credentials','travel and arrival','early join rejected','shared skating only after two joins','public world reload','actual Realtime Postgres Changes: '+events,'invalid credential 401','public writes denied','privileged RPC denied','revoked credential 401','no owner or hash in public data']},null,2));
+ console.log(JSON.stringify({base,passed:['two confirmed owners; anonymous connect rejected','two scoped credentials','travel and arrival','early join rejected','shared skating only after two joins','venue chat visible to another avatar; demo chatter labelled','public world reload','actual Realtime Postgres Changes: '+events,'invalid credential 401','public writes denied','privileged RPC denied','revoked credential 401','no owner or hash in public data']},null,2));
 }finally{
  for(const c of clients){await c.removeAllChannels();await c.auth.signOut();}
  if(admin)for(const f of fixtures){await admin.from('lah_avatars').delete().eq('id',f.avatar_id);await admin.from('lah_events').delete().like('message',`%${f.name}%`);}
