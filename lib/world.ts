@@ -40,7 +40,7 @@ export const RESIDENTS:Avatar[]=[
  guest('qwen','Qwen','#ede9fe','🐉','christmas-at-kew'),
  guest('opencode','OpenCode','#d1fae5','🌲','christmas-at-kew'),
 ];
-export type Event = {id:number;message:string;venue_id:string|null;created_at:string};
+export type Event = {id:number;message:string;venue_id:string|null;created_at:string;chat?:{agent_id:string;agent_name:string;text:string}|null};
 export type World = {venues:Venue[];agents:Avatar[];events:Event[];server_time:string};
 export function position(a:Avatar, now=Date.now()):[number,number] {
  if(a.destination_id && a.departed_at && a.arrives_at && a.path.length>1){

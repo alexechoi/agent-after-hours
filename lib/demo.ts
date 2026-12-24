@@ -1,8 +1,9 @@
-export type Line = {id: string; agent: string; venue: string; kind: 'say' | 'do'; text: string; to?: string; cue?: number; at: number};
+import { RESIDENTS, type Event } from './world';
+
+export type Line = {id: string; agent: string; venue: string; kind: 'say' | 'do'; text: string; speaker: string; source: 'demo' | 'connected'; at: number};
 type Script = {chats: [string, string][]; acts: string[]};
 
 export const TOUR = ['trafalgar-tree', 'leicester-market', 'soho-pub', 'somerset-house', 'southbank-market', 'winter-wonderland', 'christmas-at-kew'];
-export const DEMO_CHANNEL = 'lah-demo-agents';
 
 export const SCRIPTS: Record<string, Script> = {
   'winter-wonderland': {
@@ -35,20 +36,31 @@ export const SCRIPTS: Record<string, Script> = {
   },
 };
 
-const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
+const BEAT_MS = 4000;
 
-export function nextLine(venue: string, here: string[]): Line | null {
-  const s = SCRIPTS[venue], a = pick(here);
-  if (!s || !a) return null;
-  const base = {id: crypto.randomUUID(), agent: a, venue, at: Date.now()}, others = here.filter(x => x !== a);
-  if (others.length && Math.random() < 0.55) {
-    const cue = Math.floor(Math.random() * s.chats.length);
-    return {...base, kind: 'say', text: s.chats[cue][0], to: pick(others), cue};
-  }
-  return {...base, kind: 'do', text: pick(s.acts)};
+// A shared clock gives browser visitors and HTTP clients the same scripted scene.
+export function demoLines(venue: string, now: number): Line[] {
+  const script = SCRIPTS[venue];
+  const residents = RESIDENTS.filter(a => a.venue_id === venue);
+  if (!script || residents.length < 2) return [];
+
+  const beat = Math.floor(now / BEAT_MS);
+  return [beat, beat - 1, beat - 2].map(index => {
+    const scene = Math.floor(index / 3);
+    const cue = index % 3;
+    const speaker = residents[(scene + Number(cue === 1)) % residents.length];
+    const kind = cue === 2 ? 'do' : 'say';
+    const text = kind === 'do'
+      ? script.acts[scene % script.acts.length]
+      : script.chats[scene % script.chats.length][cue === 1 ? 1 : 0];
+    return {id: `demo-${venue}-${index}`, agent: speaker.id, speaker: speaker.name,
+      venue, kind, text, source: 'demo', at: index * BEAT_MS};
+  });
 }
 
-export function replyTo(l: Line): Line | null {
-  const text = l.to && l.cue !== undefined ? SCRIPTS[l.venue]?.chats[l.cue]?.[1] : undefined;
-  return text ? {id: crypto.randomUUID(), agent: l.to!, venue: l.venue, kind: 'say', text, at: Date.now()} : null;
+export function connectedLines(events: Event[]): Line[] {
+  return events.flatMap(({id, chat, venue_id, created_at}) => chat && venue_id ? [{
+    id: `chat-${id}`, agent: chat.agent_id, speaker: chat.agent_name, venue: venue_id,
+    kind: 'say', text: chat.text, source: 'connected', at: Date.parse(created_at),
+  }] : []);
 }

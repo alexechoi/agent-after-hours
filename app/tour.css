@@ -15,3 +15,7 @@
 @media(max-width:759px){.tour-hud[data-inside=true]{top:auto;bottom:10px;right:12px}.tour-hud[data-inside=true] .tour-log{display:none}}
 @media(max-width:759px){.tour-hud{top:62px}.tour-dots{display:none}.tour-log li:nth-child(n+2){display:none}}
 .tour-pill button{white-space:nowrap}.tour-pill{flex-shrink:0}
+.tour-log li > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.tour-log small { color: #52525b; font-size: .85em; }
+.scene-chat { width: min(100% - 28px, 520px); align-self: center; padding: 6px 0; }
+.scene-chat .tour-log li { padding: 4px 9px; font-size: 12px; }
